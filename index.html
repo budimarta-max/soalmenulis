@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Perkenalan BIPA 1 (Halaman 15-19)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Plus Jakarta Sans for cartoon feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F0F9FF;
+            background-image: radial-gradient(#BAE6FD 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+
+        h1, h2, h3, .font-heading {
+            font-family: 'Fredoka', cursive;
+        }
+
+        /* Cartoon 3D Button Shadows & Borders */
+        .btn-cartoon {
+            transition: all 0.15s ease-in-out;
+            box-shadow: 0px 6px 0px #0284C7;
+        }
+        .btn-cartoon:hover {
+            transform: translateY(-2px);
+            box-shadow: 0px 8px 0px #0284C7;
+        }
+        .btn-cartoon:active {
+            transform: translateY(4px);
+            box-shadow: 0px 2px 0px #0284C7;
+        }
+
+        .btn-success {
+            box-shadow: 0px 6px 0px #15803D;
+        }
+        .btn-success:hover {
+            box-shadow: 0px 8px 0px #15803D;
+        }
+        .btn-success:active {
+            box-shadow: 0px 2px 0px #15803D;
+        }
+
+        .btn-warning {
+            box-shadow: 0px 6px 0px #B45309;
+        }
+        .btn-warning:hover {
+            box-shadow: 0px 8px 0px #B45309;
+        }
+        .btn-warning:active {
+            box-shadow: 0px 2px 0px #B45309;
+        }
+
+        .cartoon-card {
+            border: 4px solid #0F172A;
+            box-shadow: 8px 8px 0px #0F172A;
+        }
+
+        .cartoon-badge {
+            border: 3px solid #0F172A;
+            box-shadow: 4px 4px 0px #0F172A;
+        }
+
+        /* Avatar bounce animation */
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-bounce-slow {
+            animation: bounce-slow 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        .pulse-glow {
+            animation: pulse-glow 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 flex flex-col justify-between p-3 sm:p-6">
+
+    <!-- Top Header Navigation -->
+    <header class="max-w-4xl mx-auto w-full flex justify-between items-center bg-white p-4 rounded-3xl cartoon-card mb-6">
+        <div class="flex items-center gap-3">
+            <div class="bg-amber-400 p-2 sm:p-3 rounded-2xl border-2 border-slate-900 text-slate-900 font-bold text-xl">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div>
+                <h1 class="text-xl sm:text-2xl font-bold text-sky-600 leading-tight">BIPA 1: Perkenalan</h1>
+                <p class="text-xs sm:text-sm font-semibold text-slate-500">Keterampilan Menulis (Hal. 15-19)</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <button id="soundToggle" onclick="toggleSound()" class="bg-amber-100 hover:bg-amber-200 text-amber-800 border-2 border-slate-900 p-3 rounded-2xl font-bold transition flex items-center justify-center">
+                <i id="soundIcon" class="fa-solid fa-volume-high text-lg"></i>
+            </button>
+            <div id="topScoreBadge" class="hidden bg-emerald-400 text-slate-900 font-bold px-4 py-2 rounded-2xl border-2 border-slate-900 text-sm sm:text-base">
+                <i class="fa-solid fa-star text-amber-300 mr-1 drop-shadow"></i>
+                <span id="headerScore">0</span> / 100
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-4xl mx-auto w-full flex-grow flex flex-col justify-center items-center">
+
+        <!-- SCREEN 1: WELCOME / START SCREEN -->
+        <section id="startScreen" class="w-full bg-white rounded-3xl p-6 sm:p-10 cartoon-card text-center space-y-6">
+            <div class="inline-block bg-sky-100 text-sky-800 border-2 border-slate-900 font-bold px-4 py-1.5 rounded-full text-sm">
+                <i class="fa-solid fa-book-open mr-1"></i> Sahabatku Indonesia - Level BIPA 1
+            </div>
+
+            <h2 class="text-3xl sm:text-5xl font-bold text-slate-900 leading-snug">
+                Petualangan Menulis <span class="text-sky-500">Perkenalan Diri!</span>
+            </h2>
+
+            <p class="text-slate-600 max-w-xl mx-auto text-base sm:text-lg">
+                Uji keterampilan menulis sederhana bahasa Indonesia berdasarkan materi <b>Lukman, Fatmawati, dan Ahmad</b> dari Unit 1.
+            </p>
+
+            <!-- Cartoon Character Showcase -->
+            <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto py-4">
+                <div class="bg-amber-100 border-2 border-slate-900 rounded-2xl p-3 flex flex-col items-center animate-bounce-slow">
+                    <div class="w-16 h-16 bg-amber-300 rounded-full border-2 border-slate-900 flex items-center justify-center text-3xl mb-2">👨‍🏫</div>
+                    <span class="font-bold text-xs sm:text-sm text-slate-800">Lukman</span>
+                    <span class="text-[10px] text-slate-500">Jakarta / Malang</span>
+                </div>
+                <div class="bg-pink-100 border-2 border-slate-900 rounded-2xl p-3 flex flex-col items-center animate-bounce-slow" style="animation-delay: 0.3s;">
+                    <div class="w-16 h-16 bg-pink-300 rounded-full border-2 border-slate-900 flex items-center justify-center text-3xl mb-2">🧕</div>
+                    <span class="font-bold text-xs sm:text-sm text-slate-800">Fatmawati</span>
+                    <span class="text-[10px] text-slate-500">Bandung / Jakarta</span>
+                </div>
+                <div class="bg-emerald-100 border-2 border-slate-900 rounded-2xl p-3 flex flex-col items-center animate-bounce-slow" style="animation-delay: 0.6s;">
+                    <div class="w-16 h-16 bg-emerald-300 rounded-full border-2 border-slate-900 flex items-center justify-center text-3xl mb-2">👨‍💼</div>
+                    <span class="font-bold text-xs sm:text-sm text-slate-800">Ahmad</span>
+                    <span class="text-[10px] text-slate-500">Kairo / Surabaya</span>
+                </div>
+            </div>
+
+            <!-- Rules Summary -->
+            <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-4 text-left max-w-lg mx-auto text-xs sm:text-sm text-slate-700 space-y-2">
+                <div class="font-bold text-sky-900 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-info text-sky-500 text-lg"></i> Aturan Permainan:
+                </div>
+                <ul class="list-disc list-inside space-y-1">
+                    <li>Terdiri dari <b>20 Soal Esai & Isian Singkat</b>.</li>
+                    <li>Setiap jawaban benar memberikan <b>5 Poin</b> (Skor Maksimal = 100).</li>
+                    <li><b>Tanpa Batasan Waktu (No Timer)</b> — jawab dengan teliti!</li>
+                    <li>Gunakan huruf kapital & tanda baca yang tepat jika diperlukan.</li>
+                </ul>
+            </div>
+
+            <div>
+                <button onclick="startGame()" class="btn-cartoon bg-sky-400 hover:bg-sky-300 text-slate-900 font-bold text-xl px-10 py-4 rounded-2xl border-4 border-slate-900 cursor-pointer pulse-glow">
+                    <i class="fa-solid fa-play mr-2"></i> Mulai Bermain!
+                </button>
+            </div>
+        </section>
+
+        <!-- SCREEN 2: QUIZ INTERACTIVE VIEW -->
+        <section id="quizScreen" class="hidden w-full space-y-6">
+            
+            <!-- Progress & Stats Bar -->
+            <div class="bg-white p-4 rounded-3xl cartoon-card flex flex-col sm:flex-row gap-3 justify-between items-center">
+                <div class="w-full sm:w-2/3">
+                    <div class="flex justify-between items-center text-xs font-bold text-slate-600 mb-1">
+                        <span id="questionCounterText">Soal 1 dari 20</span>
+                        <span id="progressPercent">5%</span>
+                    </div>
+                    <div class="w-full bg-slate-100 rounded-full h-4 border-2 border-slate-900 overflow-hidden p-0.5">
+                        <div id="progressBar" class="bg-amber-400 h-full rounded-full transition-all duration-300" style="width: 5%;"></div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="bg-emerald-100 border-2 border-slate-900 rounded-2xl px-4 py-2 text-center">
+                        <div class="text-[10px] font-bold text-emerald-800 uppercase tracking-wider">Skor Saat Ini</div>
+                        <div id="currentScore" class="text-xl font-bold text-emerald-700">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 cartoon-card space-y-6 relative">
+                
+                <!-- Category Badge -->
+                <div class="flex justify-between items-center">
+                    <span id="questionCategory" class="bg-purple-100 text-purple-900 border-2 border-slate-900 font-bold px-3 py-1 rounded-xl text-xs sm:text-sm">
+                        <i class="fa-solid fa-pen-nib mr-1"></i> Isian Rumpang
+                    </span>
+                    <button onclick="showHint()" class="bg-amber-100 hover:bg-amber-200 text-amber-900 border-2 border-slate-900 px-3 py-1 rounded-xl font-bold text-xs flex items-center gap-1 transition">
+                        <i class="fa-solid fa-lightbulb text-amber-500"></i> Petunjuk
+                    </button>
+                </div>
+
+                <!-- Hint Popup Box -->
+                <div id="hintBox" class="hidden bg-amber-50 border-2 border-amber-400 text-amber-900 p-3 rounded-2xl text-xs sm:text-sm">
+                    <i class="fa-solid fa-hand-point-right mr-1"></i> <span id="hintText"></span>
+                </div>
+
+                <!-- Question Prompt -->
+                <div class="space-y-3">
+                    <h3 id="questionTitle" class="text-lg sm:text-2xl font-bold text-slate-900 leading-relaxed">
+                        Loading pertanyaan...
+                    </h3>
+                    <div id="questionContext" class="hidden bg-slate-50 border-2 border-dashed border-slate-300 p-3 rounded-2xl text-xs sm:text-sm text-slate-600 whitespace-pre-line font-mono">
+                        <!-- Extra context / Word bank -->
+                    </div>
+                </div>
+
+                <!-- Essay Input Form -->
+                <div class="space-y-3 pt-2">
+                    <label for="userAnswer" class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Tuliskan Jawaban Anda:</label>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="text" id="userAnswer" autocomplete="off" placeholder="Ketik jawaban di sini..." 
+                            class="w-full border-4 border-slate-900 rounded-2xl px-4 py-3 font-semibold text-slate-800 text-base sm:text-lg focus:outline-none focus:ring-4 focus:ring-sky-200 bg-sky-50/50">
+                        <button id="submitBtn" onclick="checkAnswer()" class="btn-cartoon bg-emerald-400 hover:bg-emerald-300 text-slate-900 font-bold text-base px-6 py-3 rounded-2xl border-4 border-slate-900 cursor-pointer whitespace-nowrap btn-success">
+                            <i class="fa-solid fa-paper-plane mr-1"></i> Jawab
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Instant Feedback Area -->
+                <div id="feedbackBox" class="hidden rounded-2xl p-4 border-4 border-slate-900 space-y-2">
+                    <div id="feedbackHeader" class="font-bold text-base sm:text-lg flex items-center gap-2">
+                        <!-- Icon and Title -->
+                    </div>
+                    <p id="feedbackDetail" class="text-xs sm:text-sm">
+                        <!-- Detailed feedback -->
+                    </p>
+                    <div class="pt-2 flex justify-end">
+                        <button onclick="nextQuestion()" class="btn-cartoon bg-sky-400 hover:bg-sky-300 text-slate-900 font-bold px-6 py-2.5 rounded-xl border-2 border-slate-900 text-sm">
+                            Lanjut <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SCREEN 3: RESULT / SUMMARY SCREEN -->
+        <section id="resultScreen" class="hidden w-full bg-white rounded-3xl p-6 sm:p-10 cartoon-card text-center space-y-6">
+            <div id="resultBadgeIcon" class="w-24 h-24 bg-amber-300 border-4 border-slate-900 rounded-full mx-auto flex items-center justify-center text-5xl shadow-lg animate-bounce-slow">
+                🏆
+            </div>
+
+            <div>
+                <h2 id="resultGreeting" class="text-3xl sm:text-4xl font-bold text-slate-900">Luar Biasa!</h2>
+                <p id="resultSubtext" class="text-slate-600 text-sm sm:text-base mt-1">Kamu telah menyelesaikan Kuis Keterampilan Menulis BIPA 1.</p>
+            </div>
+
+            <!-- Final Score Display Card -->
+            <div class="bg-gradient-to-br from-sky-100 to-amber-100 border-4 border-slate-900 rounded-3xl p-6 max-w-md mx-auto space-y-3">
+                <div class="text-xs font-bold text-slate-600 uppercase tracking-widest">Total Skor Kamu</div>
+                <div id="finalScore" class="text-6xl font-bold text-sky-600 font-heading">0</div>
+                <div id="scoreRating" class="inline-block bg-white border-2 border-slate-900 font-bold text-sm px-4 py-1 rounded-full text-slate-800">
+                    Sangat Bagus!
+                </div>
+            </div>
+
+            <!-- Breakdown Stats -->
+            <div class="grid grid-cols-2 gap-4 max-w-md mx-auto text-xs sm:text-sm">
+                <div class="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-3 text-emerald-900">
+                    <i class="fa-solid fa-circle-check text-emerald-500 text-lg block mb-1"></i>
+                    Benar: <b id="correctCount">0</b> Soal
+                </div>
+                <div class="bg-rose-50 border-2 border-rose-400 rounded-2xl p-3 text-rose-900">
+                    <i class="fa-solid fa-circle-xmark text-rose-500 text-lg block mb-1"></i>
+                    Salah: <b id="wrongCount">0</b> Soal
+                </div>
+            </div>
+
+            <!-- Review Summary Collapsible -->
+            <div class="max-w-2xl mx-auto text-left">
+                <button onclick="toggleReview()" class="w-full bg-slate-100 hover:bg-slate-200 border-2 border-slate-900 font-bold p-3 rounded-2xl text-xs sm:text-sm text-slate-800 flex justify-between items-center">
+                    <span><i class="fa-solid fa-list-check mr-2"></i> Lihat Tinjauan Jawaban</span>
+                    <i id="reviewChevron" class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div id="reviewContainer" class="hidden mt-3 space-y-2 max-h-60 overflow-y-auto p-2 bg-slate-50 border-2 border-slate-300 rounded-2xl text-xs">
+                    <!-- Dynamic review items -->
+                </div>
+            </div>
+
+            <div class="pt-2 flex flex-wrap justify-center gap-4">
+                <button onclick="restartGame()" class="btn-cartoon bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-lg px-8 py-3 rounded-2xl border-4 border-slate-900 btn-warning cursor-pointer">
+                    <i class="fa-solid fa-rotate-right mr-1"></i> Main Lagi
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-4xl mx-auto w-full text-center py-4 text-xs font-semibold text-slate-500">
+        BIPA Level 1 • Unit 1: Identitas Diri (Halaman 15 - 19) • Bahan Ajar Diplomasi Bahasa Indonesia
+    </footer>
+
+    <script>
+        /* SOUND GENERATOR (Web Audio API - No External Links) */
+        let audioCtx = null;
+        let soundEnabled = true;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'correct') {
+                    // Happy chord / chime
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.1); // E5
+                    osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.2); // G5
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                } else if (type === 'wrong') {
+                    // Buzz sound
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now); // A3
+                    osc.frequency.setValueAtTime(164.81, now + 0.15); // E3
+                    gain.gain.setValueAtTime(0.25, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'click') {
+                    // Pop click
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(400, now);
+                    osc.frequency.exponentialRampToValueAtTime(800, now + 0.05);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+                    osc.start(now);
+                    osc.stop(now + 0.05);
+                } else if (type === 'victory') {
+                    // Fanfare
+                    [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+                        const o = audioCtx.createOscillator();
+                        const g = audioCtx.createGain();
+                        o.type = 'triangle';
+                        o.frequency.value = freq;
+                        o.connect(g);
+                        g.connect(audioCtx.destination);
+                        g.gain.setValueAtTime(0.15, now + idx * 0.12);
+                        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.3);
+                        o.start(now + idx * 0.12);
+                        o.stop(now + idx * 0.12 + 0.3);
+                    });
+                }
+            } catch (e) {
+                console.log("Audio not allowed yet");
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('soundIcon');
+            if (soundEnabled) {
+                icon.className = 'fa-solid fa-volume-high text-lg';
+                playSound('click');
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-lg text-rose-500';
+            }
+        }
+
+        /* 20 ESSAY & SHORT WRITING QUESTIONS FROM BIPA 1 (hal. 15-19) */
+        const questions = [
+            {
+                id: 1,
+                category: "Isian Kata Depan",
+                title: "Lengkapilah kalimat tertulis berikut dengan kata depan yang tepat untuk menyatakan kota asal:",
+                context: "Fatma berasal ... Bandung.",
+                hint: "Kata depan yang digunakan untuk menunjukkan asal tempat/kota (halaman 15).",
+                acceptedAnswers: ["dari"],
+                explanation: "Untuk menyatakan kota atau negara asal, kita menggunakan kata depan 'dari' (contoh: berasal dari Bandung)."
+            },
+            {
+                id: 2,
+                category: "Isian Kata Depan",
+                title: "Lengkapilah kalimat tertulis berikut dengan kata depan lokasi yang tepat:",
+                context: "Sekarang Ahmad tinggal ... Surabaya.",
+                hint: "Kata depan yang menunjukkan lokasi tempat tinggal (halaman 15).",
+                acceptedAnswers: ["di"],
+                explanation: "Untuk menyatakan lokasi tempat tinggal, kata depan yang tepat adalah 'di' (contoh: tinggal di Surabaya)."
+            },
+            {
+                id: 3,
+                category: "Menyusun Kata",
+                title: "Susunlah kata-kata acak berikut menjadi kalimat perkenalan nama yang benar:",
+                context: "[ saya  -  Hakim  -  nama  -  Lukman ]",
+                hint: "Struktur: Nama saya + Nama Lengkap (halaman 15).",
+                acceptedAnswers: ["nama saya lukman hakim", "nama saya lukman hakim."],
+                explanation: "Susunan struktur yang tepat adalah 'Nama saya Lukman Hakim.'"
+            },
+            {
+                id: 4,
+                category: "Penulisan Biodata",
+                title: "Manakah penulisan tempat dan tanggal lahir yang paling tepat sesuai kaidah penulisan biodata?",
+                context: "Berdasarkan biodata Lukman Hakim (halaman 18):\nKota Lahir: Jakarta | Tgl Lahir: 07 Januari 1996",
+                hint: "Format: Kota, Tanggal Bulan Tahun (halaman 18).",
+                acceptedAnswers: ["jakarta, 07 januari 1996", "jakarta, 7 januari 1996", "jakarta, 07 januari 1996."],
+                explanation: "Penulisan baku tempat dan tanggal lahir dipisahkan oleh tanda koma: 'Jakarta, 07 Januari 1996'."
+            },
+            {
+                id: 5,
+                category: "Kosakata Perkenalan",
+                title: "Lengkapilah bagian rumpang pada kalimat perkenalan tertulis berikut:",
+                context: "Nama ... saya Luki.",
+                hint: "Nama singkat yang biasa digunakan teman-teman untuk memanggil seseorang (halaman 15).",
+                acceptedAnswers: ["panggilan"],
+                explanation: "Kata 'panggilan' mengacu pada nama sapaan singkat (contoh: Nama panggilan saya Luki)."
+            },
+            {
+                id: 6,
+                category: "Menyusun Kata",
+                title: "Susunlah kata-kata acak berikut menjadi kalimat tertulis mengenai kewarganegaraan:",
+                context: "[ Indonesia  -  orang  -  Saya ]",
+                hint: "Struktur: Saya + orang + (nama negara) (halaman 15 & 16).",
+                acceptedAnswers: ["saya orang indonesia", "saya orang indonesia."],
+                explanation: "Kalimat kewarganegaraan baku disusun dengan urutan: 'Saya orang Indonesia.'"
+            },
+            {
+                id: 7,
+                category: "Ungkapan Sapaan",
+                title: "Manakah kata sapaan tertulis yang tepat digunakan saat menulis pesan perkenalan di pagi hari?",
+                context: "Pilihan jam: 07.00 WIB",
+                hint: "Sapaan ramah pada waktu pagi (halaman 15 & 16).",
+                acceptedAnswers: ["selamat pagi", "selamat pagi."],
+                explanation: "Kata sapaan baku di pagi hari adalah 'Selamat pagi.'"
+            },
+            {
+                id: 8,
+                category: "Istilah Biodata",
+                title: "Pada formulir biodata, kolom yang digunakan untuk mengisikan alamat surat elektronik seperti 'luckman@gmail.com' adalah ...",
+                hint: "Istilah baku bahasa Indonesia untuk email (halaman 18).",
+                acceptedAnswers: ["pos-el", "pos el", "pos-el (email)", "posel"],
+                explanation: "Dalam formulir biodata resmi BIPA, email diserap menjadi kata 'Pos-el' (Pos Elektronik)."
+            },
+            {
+                id: 9,
+                category: "Perbaikan Kalimat",
+                title: "Perhatikan kalimat berikut:\n'Ahmad berasal di Kairo, Mesir.'\nKata yang perlu diperbaiki agar kalimat tersebut menjadi tepat adalah ...",
+                context: "Gantikan kata 'di' dengan kata depan yang benar!",
+                hint: "Kata 'berasal' harus diikuti kata depan untuk asal daerah (halaman 15).",
+                acceptedAnswers: ["dari"],
+                explanation: "Kata 'berasal' dipasangkan dengan kata depan 'dari', bukan 'di' (harus: Berasal dari Kairo)."
+            },
+            {
+                id: 10,
+                category: "Menyusun Paragraf",
+                title: "Urutkan kalimat-kalimat berikut agar menjadi paragraf perkenalan tertulis yang padu!",
+                context: "(1) Saya dari Jakarta.\n(2) Kenalkan, nama saya Lukman.\n(3) Sekarang saya tinggal di Malang.\n(4) Saya orang Indonesia.",
+                hint: "Urutan: Salam/Perkenalan nama -> Kewarganegaraan -> Kota asal -> Tempat tinggal sekarang.",
+                acceptedAnswers: ["2-4-1-3", "2,4,1,3", "(2)-(4)-(1)-(3)", "2 4 1 3"],
+                explanation: "Urutan paragraf perkenalan padu hal. 17: (2) Nama -> (4) Kewarganegaraan -> (1) Asal -> (3) Tempat tinggal."
+            },
+            {
+                id: 11,
+                category: "Melengkapi Kalimat",
+                title: "Lengkapilah kalimat rumpang berikut untuk bagian perkenalan diri:",
+                context: "... biasanya dipanggil Fatma.",
+                hint: "Kata ganti orang pertama tunggal (halaman 15 & 19).",
+                acceptedAnswers: ["saya"],
+                explanation: "Kata ganti orang pertama dalam situasi formal/baku perkenalan BIPA adalah 'Saya'."
+            },
+            {
+                id: 12,
+                category: "Kosakata Pekerjaan",
+                title: "Berdasarkan teks biodata Lukman Hakim (halaman 18), kata yang tepat untuk mengisi kolom 'Pekerjaan' adalah ...",
+                context: "Lukman mengajar di perguruan tinggi.",
+                hint: "Profesi pengajar di universitas/perguruan tinggi (halaman 18).",
+                acceptedAnswers: ["dosen"],
+                explanation: "Pekerjaan Lukman Hakim dalam biodata halaman 18 adalah 'Dosen'."
+            },
+            {
+                id: 13,
+                category: "Ungkapan Perkenalan",
+                title: "Kata santun yang baku untuk mengawali paragraf tulisan perkenalan diri adalah ...",
+                context: "... , nama saya Ahmad.",
+                hint: "Kata diawali huruf 'K' untuk membuka perkenalan (halaman 15 & 17).",
+                acceptedAnswers: ["kenalkan", "perkenalkan"],
+                explanation: "Kata baku untuk mengawali paragraf perkenalan adalah 'Kenalkan' atau 'Perkenalkan'."
+            },
+            {
+                id: 14,
+                category: "Kalimat Tanya",
+                title: "Manakah kalimat tanya tertulis yang tepat jika ingin menanyakan lokasi tempat tinggal seseorang?",
+                hint: "Gunakan kata tanya 'di mana' (halaman 16).",
+                acceptedAnswers: ["anda tinggal di mana?", "anda tinggal di mana", "kamu tinggal di mana?", "di mana anda tinggal?", "di mana kamu tinggal?"],
+                explanation: "Kalimat tanya baku untuk menanyakan tempat tinggal adalah 'Anda tinggal di mana?' atau 'Di mana Anda tinggal?'"
+            },
+            {
+                id: 15,
+                category: "Ejaan & Huruf Kapital",
+                title: "Manakah kalimat dengan penulisan huruf kapital yang paling benar sesuai kaidah ejaan BIPA?",
+                context: "Pilihan penulisan kota 'Malang' dan awal kalimat.",
+                hint: "Awal kalimat dan nama kota harus menggunakan huruf kapital (halaman 15).",
+                acceptedAnswers: ["saya tinggal di malang.", "saya tinggal di malang"],
+                explanation: "Awal kalimat ('Saya') dan nama kota ('Malang') wajib diawali huruf kapital: 'Saya tinggal di Malang.'"
+            },
+            {
+                id: 16,
+                category: "Pemahaman Teks",
+                title: "Lengkapilah kalimat berikut berdasarkan teks perkenalan Ahmad:",
+                context: "Ahmad berasal dari Kairo. Ahmad orang ...",
+                hint: "Kewarganegaraan orang yang berasal dari Kairo / negara Mesir (halaman 15).",
+                acceptedAnswers: ["mesir"],
+                explanation: "Ahmad berasal dari Kairo, sehingga Ahmad adalah 'orang Mesir'."
+            },
+            {
+                id: 17,
+                category: "Fungsi Kebahasaan",
+                title: "Dalam teks perkenalan, fungsi dari kalimat 'Saya dari Jakarta' adalah untuk ...",
+                hint: "Pilihan: Menyebutkan kota asal / Menyebutkan tempat tinggal.",
+                acceptedAnswers: ["menyebutkan kota asal", "menyebutkan asal", "menyebutkan negara atau kota asal", "kota asal", "asal"],
+                explanation: "Kalimat 'Saya dari Jakarta' berfungsi untuk menyebutkan negara atau kota asal (halaman 16)."
+            },
+            {
+                id: 18,
+                category: "Menyusun Kata Alamat",
+                title: "Susunlah kata-kata acak berikut menjadi kalimat tertulis mengenai alamat tempat tinggal:",
+                context: "[ Jalan  -  Dahlia  -  di  -  tinggal  -  Saya  -  Malang ]",
+                hint: "Urutan: Saya + tinggal di + Nama Jalan + Nama Kota (halaman 18).",
+                acceptedAnswers: ["saya tinggal di jalan dahlia malang.", "saya tinggal di jalan dahlia malang", "saya tinggal di jalan dahlia, malang."],
+                explanation: "Kalimat disusun menjadi: 'Saya tinggal di Jalan Dahlia Malang.'"
+            },
+            {
+                id: 19,
+                category: "Isian Biodata",
+                title: "Dalam lembar isian biodata baku, kata yang tepat untuk mengisi bagian 'Agama' adalah ...",
+                context: "Berdasarkan biodata Lukman Hakim (halaman 18)",
+                hint: "Agama Lukman pada biodata hal 18.",
+                acceptedAnswers: ["islam"],
+                explanation: "Pada formulir biodata Lukman Hakim (halaman 18), kolom Agama diisi 'Islam'."
+            },
+            {
+                id: 20,
+                category: "Melengkapi Paragraf",
+                title: "Lengkapilah teks deskripsi rumpang berikut dengan kata yang tepat:",
+                context: "Saya berasal dari Bandung. Sekarang saya ... di Jakarta.",
+                hint: "Kata kerja berawalan 't' yang berarti menetap di suatu rumah/kota (halaman 15).",
+                acceptedAnswers: ["tinggal"],
+                explanation: "Kata kerja yang tepat untuk melengkapi lokasi menetap saat ini adalah 'tinggal'."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let userAnswersLog = [];
+
+        /* Game Navigation Functions */
+        function startGame() {
+            playSound('click');
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+            document.getElementById('topScoreBadge').classList.remove('hidden');
+            
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswersLog = [];
+            updateHeaderScore();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = questions[currentQuestionIndex];
+            
+            // Reset UI State
+            document.getElementById('hintBox').classList.add('hidden');
+            document.getElementById('feedbackBox').classList.add('hidden');
+            document.getElementById('userAnswer').disabled = false;
+            document.getElementById('userAnswer').value = '';
+            document.getElementById('submitBtn').disabled = false;
+            document.getElementById('submitBtn').classList.remove('opacity-50', 'cursor-not-allowed');
+
+            // Set Header Counter & Progress
+            document.getElementById('questionCounterText').innerText = `Soal ${currentQuestionIndex + 1} dari ${questions.length}`;
+            const percent = Math.round(((currentQuestionIndex) / questions.length) * 100);
+            document.getElementById('progressPercent').innerText = `${percent}%`;
+            document.getElementById('progressBar').style.width = `${Math.max(percent, 5)}%`;
+
+            // Set Question Content
+            document.getElementById('questionCategory').innerHTML = `<i class="fa-solid fa-pen-nib mr-1"></i> ${q.category}`;
+            document.getElementById('questionTitle').innerText = q.title;
+            
+            const contextEl = document.getElementById('questionContext');
+            if (q.context) {
+                contextEl.innerText = q.context;
+                contextEl.classList.remove('hidden');
+            } else {
+                contextEl.classList.add('hidden');
+            }
+
+            document.getElementById('hintText').innerText = q.hint;
+            document.getElementById('userAnswer').focus();
+        }
+
+        function showHint() {
+            playSound('click');
+            const hintBox = document.getElementById('hintBox');
+            hintBox.classList.toggle('hidden');
+        }
+
+        /* Normalizer helper for string checking */
+        function normalizeString(str) {
+            return str
+                .toLowerCase()
+                .trim()
+                .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g, "")
+                .replace(/\s+/g, " ");
+        }
+
+        function checkAnswer() {
+            const userRaw = document.getElementById('userAnswer').value;
+            if (!userRaw.trim()) {
+                alert("Silakan ketik jawaban Anda terlebih dahulu!");
+                return;
+            }
+
+            playSound('click');
+
+            const q = questions[currentQuestionIndex];
+            const userNormalized = normalizeString(userRaw);
+            
+            // Check if user answer matches any accepted variants
+            const isCorrect = q.acceptedAnswers.some(ans => normalizeString(ans) === userNormalized);
+
+            // Lock Input
+            document.getElementById('userAnswer').disabled = true;
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('submitBtn').classList.add('opacity-50', 'cursor-not-allowed');
+
+            // Calculate Score
+            if (isCorrect) {
+                score += 5; // 20 questions x 5 = 100 max score
+                playSound('correct');
+            } else {
+                playSound('wrong');
+            }
+
+            updateHeaderScore();
+
+            // Log User Answer
+            userAnswersLog.push({
+                questionNumber: currentQuestionIndex + 1,
+                questionTitle: q.title,
+                userAnswer: userRaw,
+                correctAnswer: q.acceptedAnswers[0],
+                isCorrect: isCorrect,
+                explanation: q.explanation
+            });
+
+            // Display Feedback Card
+            const feedbackBox = document.getElementById('feedbackBox');
+            const feedbackHeader = document.getElementById('feedbackHeader');
+            const feedbackDetail = document.getElementById('feedbackDetail');
+
+            feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'bg-rose-50', 'border-emerald-500', 'border-rose-500');
+
+            if (isCorrect) {
+                feedbackBox.classList.add('bg-emerald-50', 'border-emerald-500');
+                feedbackHeader.className = "font-bold text-base sm:text-lg text-emerald-800 flex items-center gap-2";
+                feedbackHeader.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 text-2xl"></i> Benar Sekali! (+5 Poin)`;
+                feedbackDetail.className = "text-xs sm:text-sm text-emerald-900";
+                feedbackDetail.innerHTML = `<b>Penjelasan:</b> ${q.explanation}`;
+            } else {
+                feedbackBox.classList.add('bg-rose-50', 'border-rose-500');
+                feedbackHeader.className = "font-bold text-base sm:text-lg text-rose-800 flex items-center gap-2";
+                feedbackHeader.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 text-2xl"></i> Jawaban Kurang Tepat`;
+                feedbackDetail.className = "text-xs sm:text-sm text-rose-900";
+                feedbackDetail.innerHTML = `Jawaban Anda: "<b>${userRaw}</b>"<br>Jawaban Tepat: "<b>${q.acceptedAnswers[0]}</b>"<br><span class="mt-1 block"><b>Penjelasan:</b> ${q.explanation}</span>`;
+            }
+        }
+
+        function updateHeaderScore() {
+            document.getElementById('headerScore').innerText = score;
+            document.getElementById('currentScore').innerText = score;
+        }
+
+        function nextQuestion() {
+            playSound('click');
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.remove('hidden');
+
+            document.getElementById('finalScore').innerText = score;
+            
+            const correctNum = userAnswersLog.filter(item => item.isCorrect).length;
+            const wrongNum = userAnswersLog.length - correctNum;
+
+            document.getElementById('correctCount').innerText = correctNum;
+            document.getElementById('wrongCount').innerText = wrongNum;
+
+            // Rating message & badge icon
+            const greetingEl = document.getElementById('resultGreeting');
+            const ratingEl = document.getElementById('scoreRating');
+            const iconEl = document.getElementById('resultBadgeIcon');
+
+            if (score === 100) {
+                greetingEl.innerText = "Sempurna! Perfect Score!";
+                ratingEl.innerText = "🌟 Juara Menulis BIPA 1 🌟";
+                iconEl.innerText = "👑";
+                playSound('victory');
+            } else if (score >= 80) {
+                greetingEl.innerText = "Luar Biasa!";
+                ratingEl.innerText = "🥇 Ahli Bahasa BIPA";
+                iconEl.innerText = "🏆";
+                playSound('victory');
+            } else if (score >= 60) {
+                greetingEl.innerText = "Bagus Sekali!";
+                ratingEl.innerText = "🥈 Pemelajar BIPA Hebat";
+                iconEl.innerText = "⭐";
+            } else {
+                greetingEl.innerText = "Tetap Semangat!";
+                ratingEl.innerText = "📘 Perlu Banyak Berlatih Lagi";
+                iconEl.innerText = "💪";
+            }
+
+            // Build Review List
+            const reviewContainer = document.getElementById('reviewContainer');
+            reviewContainer.innerHTML = '';
+            userAnswersLog.forEach(log => {
+                const item = document.createElement('div');
+                item.className = `p-3 rounded-xl border-2 ${log.isCorrect ? 'bg-emerald-50 border-emerald-300' : 'bg-rose-50 border-rose-300'}`;
+                item.innerHTML = `
+                    <div class="font-bold text-slate-800">
+                        Soal ${log.questionNumber}: ${log.questionTitle}
+                    </div>
+                    <div class="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[11px]">
+                        <span class="${log.isCorrect ? 'text-emerald-700 font-semibold' : 'text-rose-700 font-semibold'}">
+                            Jawaban Anda: "${log.userAnswer}"
+                        </span>
+                        ${!log.isCorrect ? `<span class="text-slate-700 font-semibold">Kunci: "${log.correctAnswer}"</span>` : ''}
+                    </div>
+                `;
+                reviewContainer.appendChild(item);
+            });
+        }
+
+        function toggleReview() {
+            playSound('click');
+            const container = document.getElementById('reviewContainer');
+            const chevron = document.getElementById('reviewChevron');
+            container.classList.toggle('hidden');
+            if (container.classList.contains('hidden')) {
+                chevron.className = 'fa-solid fa-chevron-down';
+            } else {
+                chevron.className = 'fa-solid fa-chevron-up';
+            }
+        }
+
+        function restartGame() {
+            playSound('click');
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('startScreen').classList.remove('hidden');
+            document.getElementById('topScoreBadge').classList.add('hidden');
+        }
+
+        // Allow pressing 'Enter' key inside input field to submit
+        document.getElementById('userAnswer').addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                const feedbackBox = document.getElementById('feedbackBox');
+                if (feedbackBox.classList.contains('hidden')) {
+                    checkAnswer();
+                } else {
+                    nextQuestion();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
